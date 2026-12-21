@@ -1,0 +1,2399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Floor 13 — Concrete Lift | Brutalist Elevator Keyhole &amp; Muzak Degrader</title>
+  <meta name="description" content="A claustrophobic Soviet-era brutalist elevator panel where every floor opens a tiny animated Three.js keyhole world while hallway Web Audio Muzak tape loops decay into wet concrete reverb." />
+  <meta name="theme-color" content="#161715" />
+  <link rel="canonical" href="https://1nc0gn30.github.io/brutalist-elevator-panel/" />
+
+  <!-- OpenGraph -->
+  <meta property="og:title" content="Floor 13 — Concrete Lift" />
+  <meta property="og:description" content="Press heavy relay buttons in a Soviet-era concrete elevator. Every floor opens a tiny animated 3D keyhole world while Muzak tape loops decay into reverb." />
+  <meta property="og:url" content="https://1nc0gn30.github.io/brutalist-elevator-panel/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://1nc0gn30.github.io/brutalist-elevator-panel/og-preview.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@1nc0gn30" />
+  <meta name="twitter:creator" content="@1nc0gn30" />
+  <meta name="twitter:title" content="Floor 13 — Concrete Lift" />
+  <meta name="twitter:description" content="Claustrophobic Soviet-era elevator panel with Three.js keyhole dioramas and a live Web Audio Muzak tape degrader." />
+  <meta name="twitter:image" content="https://1nc0gn30.github.io/brutalist-elevator-panel/og-preview.png" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Floor 13 — Concrete Lift",
+        "url": "https://1nc0gn30.github.io/brutalist-elevator-panel/",
+        "description": "A claustrophobic Soviet-era brutalist elevator panel where each floor opens an animated 3D keyhole world paired with a procedural Web Audio Muzak tape degrader and shaft reverb.",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any (Web Browser)",
+        "browserRequirements": "Requires JavaScript and Web Audio API",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "creator": {
+          "@type": "Person",
+          "name": "Neal Frazier",
+          "alternateName": "1nc0gn30",
+          "url": "https://www.nealfrazier.tech/autopilot-100"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Neal Frazier Tech • NullAI Platform",
+          "url": "https://nullai.tech"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does Floor 13 — Concrete Lift work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Press any floor button (B1 through 14) on the riveted steel panel to engage synthesized relay clunks, cable winch rumble, and door shutter mechanics. Each floor reveals a distinct animated Three.js keyhole diorama while a procedural Web Audio Muzak loop degrades into cavernous concrete shaft reverb between floors."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Floor 13 — Concrete Lift free and private?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. It is 100% free, open-access, and runs completely client-side inside your browser with zero paywalls, zero tracking cookies, and no external audio file downloads required."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is the Muzak audio generated?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every sound—including the organ-like Muzak chord loops, wow and flutter tape wobble, mains hum, mechanical relay clicks, arrival bell, and 40-meter concrete shaft convolution reverb—is synthesized live using the Web Audio API."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --concrete-0: #111210;
+      --concrete-1: #181a17;
+      --concrete-2: #222421;
+      --concrete-3: #2d302b;
+      --concrete-4: #3a3d37;
+      --steel-dark: #141513;
+      --steel-mid: #272926;
+      --steel-rim: #4b4f48;
+      --brass: #9e8758;
+      --brass-bright: #c7ad73;
+      --amber: #ffb347;
+      --amber-hot: #ff8c1a;
+      --amber-dim: #5e4015;
+      --alarm: #d93829;
+      --alarm-glow: rgba(217, 56, 41, 0.55);
+      --phosphor: #9ee08c;
+      --ink: #e4e0d5;
+      --ink-dim: #9a968b;
+      --ink-faint: #67655d;
+      --shadow-hard: 0 18px 40px rgba(0, 0, 0, 0.72);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      overflow-x: clip;
+      background-color: var(--concrete-0);
+      color: var(--ink);
+      font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Brutalist procedural concrete wall backdrop */
+    body {
+      background-image:
+        radial-gradient(ellipse 80% 55% at 50% 0%, rgba(255, 179, 71, 0.08), transparent 70%),
+        radial-gradient(circle at 20% 80%, rgba(20, 22, 19, 0.9), transparent 55%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.014) 0px,
+          rgba(255, 255, 255, 0.014) 1px,
+          transparent 1px,
+          transparent 4px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          rgba(0, 0, 0, 0.14) 0px,
+          rgba(0, 0, 0, 0.14) 2px,
+          transparent 2px,
+          transparent 128px
+        );
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 16px 14px 28px;
+    }
+
+    /* Subtle film/concrete grain overlay */
+    .grain-overlay {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      opacity: 0.05;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    }
+
+    /* Overhead flickering sodium dome wash */
+    .overhead-wash {
+      pointer-events: none;
+      position: fixed;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(920px, 120vw);
+      height: 300px;
+      background: radial-gradient(ellipse at center, rgba(255, 179, 71, 0.15) 0%, rgba(255, 140, 26, 0.04) 45%, transparent 72%);
+      z-index: 0;
+      animation: sodiumFlicker 8s infinite;
+    }
+
+    @keyframes sodiumFlicker {
+      0%, 19%, 21%, 63%, 65%, 100% { opacity: 1; }
+      20%, 64% { opacity: 0.62; }
+      82% { opacity: 0.88; }
+      83% { opacity: 0.55; }
+      84% { opacity: 0.96; }
+    }
+
+    .lift-shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1200px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Top nameplate & telemetry header */
+    .lift-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background: linear-gradient(180deg, #252724 0%, #191b18 100%);
+      border: 1px solid var(--steel-rim);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), var(--shadow-hard);
+      position: relative;
+    }
+
+    .lift-header::before,
+    .lift-header::after {
+      content: "";
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #6b6e66, #1d1e1c);
+      border: 1px solid #0e0f0d;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+    .lift-header::before { left: 6px; }
+    .lift-header::after { right: 6px; }
+
+    .brand-block {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-left: 10px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.25rem, 2.8vw, 1.85rem);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink);
+      line-height: 1;
+    }
+
+    .brand-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--amber);
+      border: 1px solid rgba(255, 179, 71, 0.45);
+      background: rgba(255, 179, 71, 0.08);
+      padding: 3px 7px;
+    }
+
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-right: 10px;
+      flex-wrap: wrap;
+    }
+
+    .status-chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--ink-dim);
+      background: #10110f;
+      border: 1px solid #30322e;
+      padding: 5px 9px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--phosphor);
+      box-shadow: 0 0 8px rgba(158, 224, 140, 0.75);
+    }
+
+    .status-dot.moving {
+      background: var(--amber);
+      box-shadow: 0 0 10px var(--amber);
+      animation: blinkDot 0.45s steps(2) infinite;
+    }
+
+    .status-dot.alarm {
+      background: var(--alarm);
+      box-shadow: 0 0 12px var(--alarm);
+      animation: blinkDot 0.3s steps(2) infinite;
+    }
+
+    @keyframes blinkDot {
+      50% { opacity: 0.25; }
+    }
+
+    /* Main two-column cabin layout */
+    .cabin-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(310px, 0.9fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    /* Left Chamber: Keyhole World & Nixie Indicator */
+    .shaft-chamber {
+      background: linear-gradient(160deg, #212320 0%, #151614 100%);
+      border: 1px solid var(--steel-rim);
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.65), var(--shadow-hard);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+    }
+
+    /* Nixie Floor Strip */
+    .nixie-strip {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 12px;
+      align-items: center;
+      background: #0c0d0b;
+      border: 1px solid #353832;
+      padding: 10px 14px;
+      box-shadow: inset 0 4px 14px rgba(0, 0, 0, 0.85);
+    }
+
+    .nixie-floor {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      font-weight: 700;
+      line-height: 1;
+      color: var(--amber);
+      text-shadow: 0 0 10px rgba(255, 140, 26, 0.78), 0 0 22px rgba(255, 140, 26, 0.35);
+      min-width: 68px;
+      text-align: center;
+      letter-spacing: 0.06em;
+      padding: 6px 10px;
+      border: 1px solid #3b2d18;
+      background: radial-gradient(circle, rgba(255, 140, 26, 0.14) 0%, #090a08 78%);
+    }
+
+    .nixie-floor.is-13 {
+      color: #ff5b4a;
+      text-shadow: 0 0 12px rgba(217, 56, 41, 0.9), 0 0 26px rgba(217, 56, 41, 0.45);
+      border-color: #5b221c;
+      background: radial-gradient(circle, rgba(217, 56, 41, 0.18) 0%, #090a08 78%);
+    }
+
+    .floor-info {
+      min-width: 0;
+    }
+
+    .floor-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      color: var(--brass-bright);
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    .floor-name {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .floor-dir {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--ink-faint);
+      min-width: 44px;
+    }
+
+    .dir-arrow {
+      font-size: 1rem;
+      line-height: 1;
+      transition: color 0.15s ease, text-shadow 0.15s ease;
+    }
+
+    .dir-arrow.active {
+      color: var(--amber);
+      text-shadow: 0 0 8px var(--amber);
+    }
+
+    /* Recessed Keyhole Aperture Container */
+    .keyhole-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      min-height: 280px;
+      background:
+        radial-gradient(circle at 50% 48%, rgba(30, 32, 28, 0.4) 0%, #0b0c0a 72%),
+        repeating-linear-gradient(
+          -45deg,
+          rgba(255, 255, 255, 0.015) 0px,
+          rgba(255, 255, 255, 0.015) 2px,
+          transparent 2px,
+          transparent 10px
+        );
+      border: 1px solid #3c3f39;
+      box-shadow: inset 0 12px 36px rgba(0, 0, 0, 0.9);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: crosshair;
+      touch-action: manipulation;
+    }
+
+    #world-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Heavy forged brass/iron keyhole mask overlay */
+    .keyhole-mask {
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 4;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+      transform-origin: 50% 44%;
+    }
+
+    .keyhole-stage.zoomed .keyhole-mask {
+      transform: scale(1.65);
+    }
+
+    /* Iron sliding blast shutters inside keyhole */
+    .shutter {
+      pointer-events: none;
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50.5%;
+      z-index: 3;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          rgba(0, 0, 0, 0.32) 0px,
+          rgba(0, 0, 0, 0.32) 2px,
+          transparent 2px,
+          transparent 16px
+        ),
+        linear-gradient(90deg, #1b1d1a 0%, #2a2d28 85%, #161715 100%);
+      transition: transform 0.75s cubic-bezier(0.65, 0, 0.35, 1);
+      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.85);
+    }
+
+    .shutter-left {
+      left: 0;
+      border-right: 2px solid #44473f;
+      transform: translateX(-100%);
+    }
+
+    .shutter-right {
+      right: 0;
+      border-left: 2px solid #44473f;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          rgba(0, 0, 0, 0.32) 0px,
+          rgba(0, 0, 0, 0.32) 2px,
+          transparent 2px,
+          transparent 16px
+        ),
+        linear-gradient(270deg, #1b1d1a 0%, #2a2d28 85%, #161715 100%);
+      transform: translateX(100%);
+    }
+
+    .keyhole-stage.doors-closed .shutter-left,
+    .keyhole-stage.doors-closed .shutter-right {
+      transform: translateX(0%);
+    }
+
+    /* Subtle CRT/lens vignette & crosshair inside keyhole */
+    .keyhole-hud {
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 10px 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: rgba(228, 224, 213, 0.74);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
+    }
+
+    .hud-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hud-pill {
+      background: rgba(12, 13, 11, 0.72);
+      border: 1px solid rgba(158, 135, 88, 0.38);
+      padding: 2px 7px;
+      letter-spacing: 0.08em;
+    }
+
+    /* Keyhole Description / Intercom Log */
+    .dispatch-box {
+      background: #10110f;
+      border: 1px solid #2e312c;
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .dispatch-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--phosphor);
+    }
+
+    .dispatch-text {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.48;
+      color: var(--ink-dim);
+      min-height: 2.6em;
+    }
+
+    .dispatch-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .mini-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: #1c1e1b;
+      color: var(--ink);
+      border: 1px solid #41443e;
+      padding: 0 12px;
+      min-height: 44px;
+      cursor: pointer;
+      transition: background 0.14s, border-color 0.14s, color 0.14s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .mini-btn:hover {
+      border-color: var(--brass-bright);
+      background: #252824;
+    }
+
+    .mini-btn.active {
+      border-color: var(--amber);
+      color: var(--amber);
+      background: rgba(255, 179, 71, 0.1);
+    }
+
+    /* Right Chamber: Riveted Elevator Button Panel + Tape Degrader */
+    .panel-column {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .steel-panel {
+      background:
+        linear-gradient(155deg, #2b2e29 0%, #1d1f1c 55%, #161715 100%);
+      border: 1px solid #52564e;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.1),
+        inset 0 -2px 0 rgba(0, 0, 0, 0.65),
+        var(--shadow-hard);
+      padding: 16px;
+      position: relative;
+    }
+
+    .rivet {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, #7d8077, #1c1d1a);
+      border: 1px solid #0e0f0d;
+      box-shadow: 0 1px 1px rgba(255, 255, 255, 0.08);
+    }
+    .rivet.tl { top: 8px; left: 8px; }
+    .rivet.tr { top: 8px; right: 8px; }
+    .rivet.bl { bottom: 8px; left: 8px; }
+    .rivet.br { bottom: 8px; right: 8px; }
+
+    .panel-label-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #3c3f39;
+      padding: 0 6px 8px;
+      margin-bottom: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      color: var(--ink-dim);
+      text-transform: uppercase;
+    }
+
+    .panel-label-bar strong {
+      color: var(--brass-bright);
+    }
+
+    /* Floor button grid */
+    .floor-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+
+    .lift-btn {
+      position: relative;
+      min-height: 48px;
+      padding: 8px 6px;
+      background: linear-gradient(180deg, #323430 0%, #20221f 100%);
+      border: 2px solid #484b44;
+      border-radius: 3px;
+      color: var(--ink);
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 0.96rem;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      box-shadow:
+        0 3px 0 #10110f,
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      transition: transform 0.06s ease, box-shadow 0.06s ease, border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    .lift-btn:hover {
+      border-color: var(--brass-bright);
+    }
+
+    .lift-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #10110f, inset 0 2px 6px rgba(0, 0, 0, 0.65);
+    }
+
+    .lift-btn .sub {
+      font-size: 0.54rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--ink-faint);
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .lift-btn.is-current {
+      border-color: var(--amber);
+      color: var(--amber);
+      background: linear-gradient(180deg, #362916 0%, #1d160b 100%);
+      box-shadow:
+        0 3px 0 #10110f,
+        0 0 14px rgba(255, 179, 71, 0.35),
+        inset 0 0 10px rgba(255, 140, 26, 0.25);
+    }
+    .lift-btn.is-current .sub { color: rgba(255, 179, 71, 0.8); }
+
+    .lift-btn.is-queued {
+      border-color: #f0be67;
+      color: #fff2d6;
+      background: linear-gradient(180deg, #543b15 0%, #2b1e0a 100%);
+      box-shadow:
+        0 3px 0 #10110f,
+        0 0 16px rgba(255, 179, 71, 0.65),
+        inset 0 0 12px rgba(255, 179, 71, 0.35);
+      animation: queuePulse 0.8s ease-in-out infinite alternate;
+    }
+
+    @keyframes queuePulse {
+      from { filter: brightness(0.95); }
+      to { filter: brightness(1.18); }
+    }
+
+    .lift-btn.floor-13 {
+      border-color: #6b2a22;
+      color: #ff9c92;
+      background: linear-gradient(180deg, #2d1816 0%, #190d0c 100%);
+    }
+    .lift-btn.floor-13 .sub {
+      color: #c75a4e;
+    }
+    .lift-btn.floor-13.is-current,
+    .lift-btn.floor-13.is-queued {
+      border-color: var(--alarm);
+      color: #ffd6d1;
+      background: linear-gradient(180deg, #591c15 0%, #290b08 100%);
+      box-shadow:
+        0 3px 0 #10110f,
+        0 0 18px var(--alarm-glow),
+        inset 0 0 12px rgba(217, 56, 41, 0.4);
+    }
+
+    /* Utility Service Row (Open, Close, Bell, Stop) */
+    .utility-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px dashed #3f423c;
+    }
+
+    .util-btn {
+      min-height: 48px;
+      padding: 6px 4px;
+      background: #1b1d1a;
+      border: 1px solid #4d5048;
+      color: var(--ink);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      box-shadow: 0 2px 0 #0c0d0b;
+      transition: background 0.12s, border-color 0.12s, transform 0.06s;
+    }
+
+    .util-btn:hover {
+      background: #262925;
+      border-color: var(--brass-bright);
+    }
+    .util-btn:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    .util-btn.stop-btn {
+      background: linear-gradient(180deg, #7c2218 0%, #4d120c 100%);
+      border-color: #b53f32;
+      color: #ffe8e5;
+    }
+    .util-btn.stop-btn:hover {
+      background: linear-gradient(180deg, #982b1e 0%, #5e1710 100%);
+      border-color: #ff6e5e;
+    }
+    .util-btn.stop-btn.engaged {
+      animation: alarmBtn 0.45s steps(2) infinite;
+      box-shadow: 0 0 18px var(--alarm-glow);
+    }
+
+    @keyframes alarmBtn {
+      50% { background: linear-gradient(180deg, #c93424 0%, #7c1c12 100%); }
+    }
+
+    /* Web Audio Muzak Tape Degrader Deck */
+    .tape-deck {
+      background: linear-gradient(180deg, #1b1d1a 0%, #131412 100%);
+      border: 1px solid #41443e;
+      box-shadow: var(--shadow-hard);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .deck-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .deck-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brass-bright);
+    }
+
+    .deck-visual {
+      width: 100%;
+      height: 76px;
+      background: #0a0b09;
+      border: 1px solid #2e312c;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #tape-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .slider-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .knob-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .knob-label {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.64rem;
+      color: var(--ink-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .knob-label span:last-child {
+      color: var(--amber);
+    }
+
+    input[type="range"].brutal-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 30px;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    input[type="range"].brutal-slider::-webkit-slider-runnable-track {
+      height: 4px;
+      background: #363833;
+      border: 1px solid #10110f;
+    }
+
+    input[type="range"].brutal-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 14px;
+      height: 22px;
+      background: linear-gradient(180deg, #b8a06a, #6b5b39);
+      border: 1px solid #0b0c0a;
+      margin-top: -10px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
+    }
+
+    input[type="range"].brutal-slider::-moz-range-track {
+      height: 4px;
+      background: #363833;
+      border: 1px solid #10110f;
+    }
+
+    input[type="range"].brutal-slider::-moz-range-thumb {
+      width: 14px;
+      height: 22px;
+      border-radius: 0;
+      background: linear-gradient(180deg, #b8a06a, #6b5b39);
+      border: 1px solid #0b0c0a;
+    }
+
+    .audio-prompt-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .audio-hint {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.66rem;
+      color: var(--ink-faint);
+    }
+
+    /* Footer */
+    .lift-footer {
+      margin-top: 4px;
+      padding: 14px 16px;
+      border-top: 1px solid #2c2e2a;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px 18px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--ink-faint);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-links a {
+      color: var(--ink-dim);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      padding: 6px 2px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .footer-links a:hover {
+      color: var(--amber);
+      border-bottom-color: var(--amber);
+    }
+
+    .footer-links a.coffee-link {
+      color: var(--amber);
+      border: 1px solid rgba(255, 179, 71, 0.35);
+      background: rgba(255, 179, 71, 0.08);
+      padding: 0 12px;
+    }
+
+    .footer-links a.coffee-link:hover {
+      background: rgba(255, 179, 71, 0.18);
+      border-color: var(--amber);
+    }
+
+    /* Accessible screen reader text */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .cabin-grid {
+        grid-template-columns: 1fr;
+      }
+      .keyhole-stage {
+        aspect-ratio: 16 / 10;
+      }
+    }
+
+    @media (max-width: 560px) {
+      body {
+        padding: 10px 10px 22px;
+      }
+      .lift-header {
+        padding: 10px 12px;
+      }
+      .brand-block {
+        padding-left: 8px;
+        gap: 8px;
+      }
+      .header-meta {
+        padding-right: 4px;
+      }
+      .shaft-chamber,
+      .steel-panel,
+      .tape-deck {
+        padding: 12px;
+      }
+      .keyhole-stage {
+        aspect-ratio: 4 / 3;
+        min-height: 230px;
+      }
+      .nixie-strip {
+        padding: 8px 10px;
+        gap: 8px;
+      }
+      .nixie-floor {
+        min-width: 56px;
+        padding: 5px 6px;
+      }
+      .slider-grid {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+      .utility-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .lift-footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .overhead-wash,
+      .status-dot.moving,
+      .status-dot.alarm,
+      .lift-btn.is-queued,
+      .util-btn.stop-btn.engaged {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="overhead-wash" aria-hidden="true"></div>
+
+  <main class="lift-shell">
+    <!-- Header Nameplate -->
+    <header class="lift-header">
+      <div class="brand-block">
+        <h1 class="brand-title">Floor 13 — Concrete Lift</h1>
+        <span class="brand-badge">ЛИФТ-13 · Day 05</span>
+      </div>
+      <div class="header-meta">
+        <span class="status-chip" id="state-chip">
+          <span class="status-dot" id="state-dot"></span>
+          <span id="state-text">IDLE · DOORS OPEN</span>
+        </span>
+        <span class="status-chip" id="reverb-chip">REVERB: <strong id="reverb-readout">18%</strong></span>
+      </div>
+    </header>
+
+    <!-- Main Cabin Grid -->
+    <section class="cabin-grid" aria-label="Elevator Keyhole and Control Panel">
+      <!-- Left: Keyhole Diorama Viewport -->
+      <article class="shaft-chamber">
+        <div class="nixie-strip" aria-live="polite">
+          <div class="nixie-floor" id="nixie-floor" aria-label="Current Floor">01</div>
+          <div class="floor-info">
+            <div class="floor-code" id="floor-code">SECTOR 01 · ГЛАВНЫЙ ХОЛЛ</div>
+            <div class="floor-name" id="floor-name">Concrete Lobby</div>
+          </div>
+          <div class="floor-dir" aria-hidden="true">
+            <span class="dir-arrow" id="arrow-up">▲</span>
+            <span class="dir-arrow" id="arrow-down">▼</span>
+          </div>
+        </div>
+
+        <div class="keyhole-stage" id="keyhole-stage" role="img" aria-label="Interactive animated keyhole viewport showing the current floor diorama inside a Soviet-era elevator shaft. Move pointer to look around.">
+          <canvas id="world-canvas" aria-label="Three.js keyhole diorama canvas"></canvas>
+
+          <!-- Sliding blast shutters -->
+          <div class="shutter shutter-left" aria-hidden="true"></div>
+          <div class="shutter shutter-right" aria-hidden="true"></div>
+
+          <!-- Forged Iron Keyhole Mask -->
+          <svg class="keyhole-mask" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <mask id="keyholeCutout">
+                <rect x="0" y="0" width="800" height="600" fill="white" />
+                <!-- Circular upper aperture + trapezoidal lower keyhole slot -->
+                <circle cx="400" cy="242" r="168" fill="black" />
+                <polygon points="344,330 456,330 486,525 314,525" fill="black" />
+              </mask>
+              <radialGradient id="plateGrad" cx="50%" cy="42%" r="65%">
+                <stop offset="0%" stop-color="#2c2e2a" />
+                <stop offset="65%" stop-color="#171816" />
+                <stop offset="100%" stop-color="#0b0c0a" />
+              </radialGradient>
+            </defs>
+            <rect x="0" y="0" width="800" height="600" fill="url(#plateGrad)" mask="url(#keyholeCutout)" />
+            <!-- Oxidized brass inner bezel stroke -->
+            <path d="M 332 385 A 168 168 0 1 1 468 385 L 486 525 L 314 525 Z" fill="none" stroke="#6f5e3b" stroke-width="6" opacity="0.88" />
+            <path d="M 326 389 A 174 174 0 1 1 474 389 L 494 532 L 306 532 Z" fill="none" stroke="#0c0d0b" stroke-width="4" opacity="0.9" />
+          </svg>
+
+          <!-- Subtle diegetic HUD -->
+          <div class="keyhole-hud" aria-hidden="true">
+            <div class="hud-row">
+              <span class="hud-pill" id="hud-shaft">SHAFT: +04.0m</span>
+              <span class="hud-pill" id="hud-mode">VIEW: KEYHOLE</span>
+            </div>
+            <div class="hud-row">
+              <span class="hud-pill" id="hud-tape">TAPE: 7.5 IPS</span>
+              <span class="hud-pill" id="hud-renderer">3D ENGINE</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dispatch-box">
+          <div class="dispatch-head">
+            <span>// INTERCOM &amp; SHAFT LOG</span>
+            <span id="log-time">00:00:00</span>
+          </div>
+          <p class="dispatch-text" id="dispatch-text">Doors latched open at Floor 01 (Concrete Lobby). Press any floor button to initialize the Web Audio Muzak tape loop and relay solenoids.</p>
+          <div class="dispatch-controls">
+            <button type="button" class="mini-btn" id="btn-zoom" aria-pressed="false">Peep Closer</button>
+            <button type="button" class="mini-btn" id="btn-next-floor">Random Floor</button>
+            <button type="button" class="mini-btn" id="btn-floor-13">Jump to 13</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Right: Button Panel + Web Audio Muzak Degrader -->
+      <aside class="panel-column">
+        <div class="steel-panel" aria-label="Elevator floor selector panel">
+          <span class="rivet tl" aria-hidden="true"></span>
+          <span class="rivet tr" aria-hidden="true"></span>
+          <span class="rivet bl" aria-hidden="true"></span>
+          <span class="rivet br" aria-hidden="true"></span>
+
+          <div class="panel-label-bar">
+            <span><strong>ЭТАЖИ</strong> · MAX 400 KG</span>
+            <span id="queue-readout">DEST: 01</span>
+          </div>
+
+          <div class="floor-grid" id="floor-grid"></div>
+
+          <div class="utility-grid">
+            <button type="button" class="util-btn" id="btn-open" title="Open keyhole shutter doors">
+              <span>◄|►</span>
+              <span>Open</span>
+            </button>
+            <button type="button" class="util-btn" id="btn-close" title="Close keyhole shutter doors">
+              <span>►|◄</span>
+              <span>Close</span>
+            </button>
+            <button type="button" class="util-btn" id="btn-bell" title="Ring mechanical call bell / intercom">
+              <span>▲▼</span>
+              <span>Bell</span>
+            </button>
+            <button type="button" class="util-btn stop-btn" id="btn-stop" aria-pressed="false" title="Emergency shaft brake">
+              <span>■</span>
+              <span>Stop</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Web Audio Muzak Tape Degrader Deck -->
+        <section class="tape-deck" aria-label="Web Audio Muzak Tape Degrader">
+          <div class="deck-top">
+            <span class="deck-title">Muzak Reel-to-Reel Degrader</span>
+            <button type="button" class="mini-btn" id="btn-audio" aria-pressed="false">Start Tape</button>
+          </div>
+
+          <div class="deck-visual">
+            <canvas id="tape-canvas" aria-label="Live reel-to-reel tape loop and waveform oscilloscope"></canvas>
+          </div>
+
+          <div class="slider-grid">
+            <label class="knob-group">
+              <span class="knob-label"><span>Decay/Rev</span><span id="val-reverb">AUTO</span></span>
+              <input type="range" class="brutal-slider" id="ctrl-reverb" min="0" max="100" value="35" aria-label="Shaft reverb wet mix" />
+            </label>
+            <label class="knob-group">
+              <span class="knob-label"><span>Wow/Flut</span><span id="val-wow">32%</span></span>
+              <input type="range" class="brutal-slider" id="ctrl-wow" min="0" max="100" value="32" aria-label="Tape wow and flutter wobble" />
+            </label>
+            <label class="knob-group">
+              <span class="knob-label"><span>Hiss/Age</span><span id="val-hiss">28%</span></span>
+              <input type="range" class="brutal-slider" id="ctrl-hiss" min="0" max="100" value="28" aria-label="Magnetic tape hiss and saturation" />
+            </label>
+          </div>
+
+          <div class="audio-prompt-row">
+            <span class="audio-hint" id="audio-hint">Click any floor button or Start Tape to hear relay clunks + hallway Muzak.</span>
+          </div>
+        </section>
+      </aside>
+    </section>
+
+    <!-- Footer -->
+    <footer class="lift-footer">
+      <div>Engineered by Neal Frazier Tech (@1nc0gn30) • NullAI Platform</div>
+      <nav class="footer-links" aria-label="Footer Links">
+        <a href="https://www.nealfrazier.tech/autopilot-100" target="_blank" rel="noopener noreferrer">Autopilot 100</a>
+        <a href="https://x.com/nealfraziertech" target="_blank" rel="noopener noreferrer">@nealfraziertech</a>
+        <a href="https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X" class="coffee-link" target="_blank" rel="noopener noreferrer">☕ Buy Us a Coffee</a>
+      </nav>
+    </footer>
+  </main>
+
+  <!-- Three.js CDN (with resilient pure-Canvas2D fallback if offline) -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" crossorigin="anonymous"></script>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* =====================================================================
+         FLOOR MANIFEST (B1 + 01..14)
+         ===================================================================== */
+      const FLOORS = [
+        { num: -1, code: "B1", ru: "ПОДВАЛ", name: "Boiler Sub-Level", short: "Boiler", color: 0xff7b29, bg: 0x160c07, fog: 0.095, style: "boiler", chord: [110.0, 130.81, 164.81, 196.0], note: "Iron pipes knock beneath your boots. Steam breathes through a rusted turbine ring." },
+        { num: 1,  code: "01", ru: "ХОЛЛ",   name: "Concrete Lobby",   short: "Lobby",  color: 0xffc46b, bg: 0x121412, fog: 0.075, style: "lobby",  chord: [130.81, 164.81, 196.0, 246.94], note: "Sodium lamps hum over damp terrazzo. A distant radio plays yesterday's forecast." },
+        { num: 2,  code: "02", ru: "ПОЧТА",  name: "Mailroom Archive", short: "Mail",   color: 0xd9a86c, bg: 0x14110d, fog: 0.08,  style: "mail",   chord: [146.83, 174.61, 220.0, 261.63], note: "Pneumatic brass capsules orbit in silence. Half the stamped envelopes bear no year." },
+        { num: 3,  code: "03", ru: "СВЯЗЬ",  name: "Switchboard Hall", short: "Switch", color: 0x6cd9a8, bg: 0x0b1411, fog: 0.078, style: "switch", chord: [123.47, 146.83, 185.0, 220.0], note: "Emerald patch lights blink in irregular Morse. Someone is still plugging lines in." },
+        { num: 4,  code: "04", ru: "БЮРО",   name: "Typist Hall",      short: "Bureau", color: 0x93d47f, bg: 0x0e130c, fog: 0.08,  style: "typist", chord: [110.0, 146.83, 164.81, 220.0], note: "Phantom keycaps rise and fall in bureaucratic rhythm beneath green banker lamps." },
+        { num: 5,  code: "05", ru: "САД",    name: "Atrium Fern Vault",short: "Atrium", color: 0x77e89b, bg: 0x0a140e, fog: 0.068, style: "atrium", chord: [130.81, 155.56, 196.0, 233.08], note: "Glassless skylight pours fog onto a spiraling crystalline fern grown under fluorescent bulbs." },
+        { num: 6,  code: "06", ru: "БАССЕЙН",name: "Drained Pool",     short: "Basin",  color: 0x56c2d6, bg: 0x081317, fog: 0.072, style: "pool",   chord: [116.54, 146.83, 174.61, 220.0], note: "A single prism hangs over dry cyan tiles. Chlorine lingers inside the keyhole draft." },
+        { num: 7,  code: "07", ru: "РАДИО",  name: "Listening Post",   short: "Radio",  color: 0xff9f4d, bg: 0x120f0d, fog: 0.07,  style: "radio",  chord: [130.81, 164.81, 207.65, 246.94], note: "Concentric receiver rings sweep toward an empty sky. Numbers repeat on loop." },
+        { num: 8,  code: "08", ru: "ПАРОВАЯ",name: "Steam Laundry",    short: "Steam",  color: 0xd0d8d5, bg: 0x121414, fog: 0.11,  style: "steam",  chord: [123.47, 164.81, 196.0, 246.94], note: "A bare bulb swings through thick vapor layers. Warm iron presses hiss behind the fog." },
+        { num: 9,  code: "09", ru: "АРХИВ",  name: "Sealed Vault",     short: "Vault",  color: 0xc2a467, bg: 0x11100d, fog: 0.076, style: "vault",  chord: [103.83, 130.81, 155.56, 196.0], note: "Concrete index blocks drift in concentric stacks. Brass labels point to missing floors." },
+        { num: 10, code: "10", ru: "БУФЕТ",  name: "Ghost Cafeteria",  short: "Buffet", color: 0xffc87a, bg: 0x15110b, fog: 0.082, style: "cafe",   chord: [146.83, 185.0, 220.0, 277.18], note: "Porcelain saucers rotate beneath a yellowed dome. The samovar keeps its heat." },
+        { num: 11, code: "11", ru: "МЕТЕО",  name: "Weather Lab",      short: "Meteo",  color: 0x8bc4ff, bg: 0x0b1118, fog: 0.078, style: "meteo",  chord: [138.59, 164.81, 207.65, 246.94], note: "Anemometer vanes spin on trapped elevator drafts. Ice needles drift past the glass." },
+        { num: 12, code: "12", ru: "МАШИНН", name: "Winch Penthouse",  short: "Winch",  color: 0xff9a3d, bg: 0x16110a, fog: 0.072, style: "winch",  chord: [110.0, 138.59, 164.81, 207.65], note: "Counter-rotating steel gears groan under 400 kg tension. Sparks kiss the concrete wall." },
+        { num: 13, code: "13", ru: "НЕТ ЭТ.",name: "The Liminal Shaft",short: "NO EXIT",color: 0xd93829, bg: 0x140504, fog: 0.064, style: "thirteen", chord: [92.5, 110.0, 138.59, 155.56], note: "THIS FLOOR DOES NOT APPEAR ON BUILDING BLUEPRINTS. The Muzak slows into a cavern of iron reverb." },
+        { num: 14, code: "14", ru: "КРЫША",  name: "Roof Beacon",      short: "Roof",   color: 0xff5a4a, bg: 0x0a0d12, fog: 0.06,  style: "roof",   chord: [130.81, 155.56, 196.0, 233.08], note: "Snow cuts diagonally across the aviation strobe. The city hums forty meters below." }
+      ];
+
+      const FLOOR_BY_NUM = new Map(FLOORS.map(f => [f.num, f]));
+
+      /* =====================================================================
+         DOM REFERENCES
+         ===================================================================== */
+      const elFloorGrid   = document.getElementById("floor-grid");
+      const elNixie       = document.getElementById("nixie-floor");
+      const elFloorCode   = document.getElementById("floor-code");
+      const elFloorName   = document.getElementById("floor-name");
+      const elArrowUp     = document.getElementById("arrow-up");
+      const elArrowDown   = document.getElementById("arrow-down");
+      const elStateDot    = document.getElementById("state-dot");
+      const elStateText   = document.getElementById("state-text");
+      const elReverbChip  = document.getElementById("reverb-readout");
+      const elQueueRead   = document.getElementById("queue-readout");
+      const elKeyhole     = document.getElementById("keyhole-stage");
+      const elWorldCanvas = document.getElementById("world-canvas");
+      const elTapeCanvas  = document.getElementById("tape-canvas");
+      const elHudShaft    = document.getElementById("hud-shaft");
+      const elHudMode     = document.getElementById("hud-mode");
+      const elHudTape     = document.getElementById("hud-tape");
+      const elHudRenderer = document.getElementById("hud-renderer");
+      const elDispatch    = document.getElementById("dispatch-text");
+      const elLogTime     = document.getElementById("log-time");
+      const elAudioHint   = document.getElementById("audio-hint");
+
+      const btnOpen       = document.getElementById("btn-open");
+      const btnClose      = document.getElementById("btn-close");
+      const btnBell       = document.getElementById("btn-bell");
+      const btnStop       = document.getElementById("btn-stop");
+      const btnZoom       = document.getElementById("btn-zoom");
+      const btnNextFloor  = document.getElementById("btn-next-floor");
+      const btnFloor13    = document.getElementById("btn-floor-13");
+      const btnAudio      = document.getElementById("btn-audio");
+
+      const ctrlReverb    = document.getElementById("ctrl-reverb");
+      const ctrlWow       = document.getElementById("ctrl-wow");
+      const ctrlHiss      = document.getElementById("ctrl-hiss");
+      const valReverb     = document.getElementById("val-reverb");
+      const valWow        = document.getElementById("val-wow");
+      const valHiss       = document.getElementById("val-hiss");
+
+      /* =====================================================================
+         ELEVATOR STATE MACHINE
+         ===================================================================== */
+      const state = {
+        currentFloor: 1,
+        targetFloor: 1,
+        position: 1.0,       // Continuous float floor index
+        velocity: 0.0,
+        moving: false,
+        stopped: false,      // Emergency stop
+        doorsOpen: true,
+        zoomed: false,
+        pointerX: 0,
+        pointerY: 0,
+        reelAngle: 0,
+        shaftReverbAuto: 0.18,
+        manualReverbBias: 0.35,
+        manualWow: 0.32,
+        manualHiss: 0.28,
+        audioActive: false,
+        lastBell: 0
+      };
+
+      /* Build tactile floor button grid (top-down Soviet layout: 12 13 14 ... B1 01 02) */
+      const buttonOrder = [12, 13, 14, 9, 10, 11, 6, 7, 8, 3, 4, 5, -1, 1, 2];
+      const floorButtons = new Map();
+
+      buttonOrder.forEach(num => {
+        const f = FLOOR_BY_NUM.get(num);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "lift-btn" + (num === 13 ? " floor-13" : "");
+        btn.dataset.floor = String(num);
+        btn.setAttribute("aria-label", `Floor ${f.code}: ${f.name}`);
+        btn.innerHTML = `<span>${f.code}</span><span class="sub">${f.short}</span>`;
+        btn.addEventListener("click", () => requestFloor(num));
+        elFloorGrid.appendChild(btn);
+        floorButtons.set(num, btn);
+      });
+
+      /* =====================================================================
+         LOG / TIMESTAMP
+         ===================================================================== */
+      function setLog(msg) {
+        elDispatch.textContent = msg;
+        const now = new Date();
+        const pad = n => String(n).padStart(2, "0");
+        elLogTime.textContent = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+      }
+
+      /* =====================================================================
+         WEB AUDIO MUZAK DEGRADER & MECHANICAL FOLEY ENGINE
+         ===================================================================== */
+      class MuzakAudioEngine {
+        constructor() {
+          this.ctx = null;
+          this.master = null;
+          this.analyser = null;
+          this.waveData = null;
+          this.convolver = null;
+          this.dryGain = null;
+          this.wetGain = null;
+          this.lowpass = null;
+          this.shaper = null;
+          this.hissGain = null;
+          this.humGain = null;
+          this.winchOsc = null;
+          this.winchGain = null;
+          this.wowLfo = null;
+          this.wowDepth = null;
+          this.chordOscs = [];
+          this.chordGain = null;
+          this.muzakTimer = null;
+          this.stepIndex = 0;
+          this.ready = false;
+        }
+
+        ensure() {
+          if (this.ready) {
+            if (this.ctx.state === "suspended") this.ctx.resume();
+            return true;
+          }
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return false;
+          this.ctx = new AC();
+
+          // Master bus
+          this.master = this.ctx.createGain();
+          this.master.gain.value = 0.72;
+          this.analyser = this.ctx.createAnalyser();
+          this.analyser.fftSize = 256;
+          this.waveData = new Uint8Array(this.analyser.frequencyBinCount);
+          this.master.connect(this.analyser);
+          this.analyser.connect(this.ctx.destination);
+
+          // Tape saturation curve
+          this.shaper = this.ctx.createWaveShaper();
+          this.shaper.curve = this._makeSoftClipCurve(2.2);
+          this.shaper.oversample = "2x";
+
+          // Hallway lowpass filter (muffles when moving / doors shut)
+          this.lowpass = this.ctx.createBiquadFilter();
+          this.lowpass.type = "lowpass";
+          this.lowpass.frequency.value = 2100;
+          this.lowpass.Q.value = 1.4;
+
+          // Dry / Wet convolution shaft reverb
+          this.dryGain = this.ctx.createGain();
+          this.wetGain = this.ctx.createGain();
+          this.dryGain.gain.value = 0.8;
+          this.wetGain.gain.value = 0.25;
+
+          this.convolver = this.ctx.createConvolver();
+          this.convolver.buffer = this._makeShaftImpulse(3.6, 2.7);
+
+          this.shaper.connect(this.lowpass);
+          this.lowpass.connect(this.dryGain);
+          this.lowpass.connect(this.convolver);
+          this.convolver.connect(this.wetGain);
+          this.dryGain.connect(this.master);
+          this.wetGain.connect(this.master);
+
+          // Muzak organ bus
+          this.chordGain = this.ctx.createGain();
+          this.chordGain.gain.value = 0.14;
+          this.chordGain.connect(this.shaper);
+
+          // Wow & flutter pitch modulation
+          this.wowLfo = this.ctx.createOscillator();
+          this.wowLfo.type = "sine";
+          this.wowLfo.frequency.value = 0.42;
+          this.wowDepth = this.ctx.createGain();
+          this.wowDepth.gain.value = 8;
+          this.wowLfo.connect(this.wowDepth);
+          this.wowLfo.start();
+
+          // Create 4 warm Muzak voice oscillators
+          for (let i = 0; i < 4; i++) {
+            const osc = this.ctx.createOscillator();
+            osc.type = i % 2 === 0 ? "triangle" : "sine";
+            osc.frequency.value = 130.81;
+            const vg = this.ctx.createGain();
+            vg.gain.value = 0.22;
+            this.wowDepth.connect(osc.detune);
+            osc.connect(vg);
+            vg.connect(this.chordGain);
+            osc.start();
+            this.chordOscs.push({ osc, gain: vg });
+          }
+
+          // Continuous tape hiss (filtered white noise)
+          const noiseBuf = this._makeNoiseBuffer(2.0);
+          const hissSrc = this.ctx.createBufferSource();
+          hissSrc.buffer = noiseBuf;
+          hissSrc.loop = true;
+          const hissFilter = this.ctx.createBiquadFilter();
+          hissFilter.type = "bandpass";
+          hissFilter.frequency.value = 2600;
+          hissFilter.Q.value = 0.65;
+          this.hissGain = this.ctx.createGain();
+          this.hissGain.gain.value = 0.015;
+          hissSrc.connect(hissFilter);
+          hissFilter.connect(this.hissGain);
+          this.hissGain.connect(this.master);
+          hissSrc.start();
+
+          // 50Hz Soviet mains hum
+          const humOsc = this.ctx.createOscillator();
+          humOsc.type = "sawtooth";
+          humOsc.frequency.value = 50;
+          const humLp = this.ctx.createBiquadFilter();
+          humLp.type = "lowpass";
+          humLp.frequency.value = 120;
+          this.humGain = this.ctx.createGain();
+          this.humGain.gain.value = 0.012;
+          humOsc.connect(humLp);
+          humLp.connect(this.humGain);
+          this.humGain.connect(this.master);
+          humOsc.start();
+
+          // Shaft winch rumble oscillator
+          this.winchOsc = this.ctx.createOscillator();
+          this.winchOsc.type = "sawtooth";
+          this.winchOsc.frequency.value = 44;
+          const winchLp = this.ctx.createBiquadFilter();
+          winchLp.type = "lowpass";
+          winchLp.frequency.value = 115;
+          this.winchGain = this.ctx.createGain();
+          this.winchGain.gain.value = 0.0;
+          this.winchOsc.connect(winchLp);
+          winchLp.connect(this.winchGain);
+          this.winchGain.connect(this.master);
+          this.winchOsc.start();
+
+          // Gentle Muzak pulse loop
+          this.muzakTimer = setInterval(() => this._stepMuzak(), 1100);
+          this.ready = true;
+          return true;
+        }
+
+        _makeSoftClipCurve(amount) {
+          const n = 256;
+          const curve = new Float32Array(n);
+          for (let i = 0; i < n; i++) {
+            const x = (i * 2) / n - 1;
+            curve[i] = Math.tanh(x * amount);
+          }
+          return curve;
+        }
+
+        _makeNoiseBuffer(sec) {
+          const len = Math.floor(this.ctx.sampleRate * sec);
+          const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+          return buf;
+        }
+
+        _makeShaftImpulse(duration, decay) {
+          const len = Math.floor(this.ctx.sampleRate * duration);
+          const buf = this.ctx.createBuffer(2, len, this.ctx.sampleRate);
+          for (let ch = 0; ch < 2; ch++) {
+            const data = buf.getChannelData(ch);
+            for (let i = 0; i < len; i++) {
+              const t = i / len;
+              const env = Math.pow(1 - t, decay);
+              // Slight metallic early reflections for concrete shaft character
+              const flutter = (i % 1800 < 12) ? 0.35 : 0;
+              data[i] = ((Math.random() * 2 - 1) + flutter * (Math.random() - 0.5)) * env * 0.7;
+            }
+          }
+          return buf;
+        }
+
+        _stepMuzak() {
+          if (!this.ready || !state.audioActive) return;
+          const f = FLOOR_BY_NUM.get(state.currentFloor) || FLOORS[1];
+          const t = this.ctx.currentTime;
+          // Shift chord voicing subtly for nostalgic elevator organ loop
+          const shifts = [1, 1, 0.8909, 0.9438, 1.0, 1.1225, 0.8909, 1];
+          const mult = shifts[this.stepIndex % shifts.length];
+          const detuneExtra = state.currentFloor === 13 ? -26 : (state.moving ? -10 : 0);
+
+          this.chordOscs.forEach((v, idx) => {
+            const base = f.chord[idx % f.chord.length] * mult;
+            const octave = idx === 3 ? 2 : 1;
+            v.osc.frequency.setTargetAtTime(base * octave, t, 0.25);
+            v.osc.detune.setTargetAtTime(detuneExtra + (idx - 1.5) * 4.5, t, 0.2);
+          });
+
+          // Occasional soft Muzak marimba/electric-piano chime
+          if (Math.random() > 0.28) {
+            const ping = this.ctx.createOscillator();
+            const pg = this.ctx.createGain();
+            ping.type = "sine";
+            const note = f.chord[this.stepIndex % f.chord.length] * (state.currentFloor === 13 ? 1.5 : 2.0);
+            ping.frequency.setValueAtTime(note, t);
+            pg.gain.setValueAtTime(0.0001, t);
+            pg.gain.exponentialRampToValueAtTime(0.055, t + 0.04);
+            pg.gain.exponentialRampToValueAtTime(0.0001, t + 0.95);
+            ping.connect(pg);
+            pg.connect(this.shaper);
+            ping.start(t);
+            ping.stop(t + 1.05);
+          }
+
+          this.stepIndex++;
+        }
+
+        togglePlayback(forceState) {
+          this.ensure();
+          state.audioActive = typeof forceState === "boolean" ? forceState : !state.audioActive;
+          const now = this.ctx.currentTime;
+          this.master.gain.setTargetAtTime(state.audioActive ? 0.72 : 0.0001, now, 0.08);
+          btnAudio.textContent = state.audioActive ? "Mute Tape" : "Start Tape";
+          btnAudio.classList.toggle("active", state.audioActive);
+          btnAudio.setAttribute("aria-pressed", String(state.audioActive));
+          elAudioHint.textContent = state.audioActive
+            ? "Tape rolling — Muzak decays into wet concrete reverb between floors."
+            : "Tape paused. Press any floor button or Start Tape to resume.";
+        }
+
+        updateContinuous(reverbWet) {
+          if (!this.ready) return;
+          const t = this.ctx.currentTime;
+          this.wetGain.gain.setTargetAtTime(reverbWet, t, 0.14);
+          this.dryGain.gain.setTargetAtTime(Math.max(0.14, 1 - reverbWet * 0.72), t, 0.14);
+
+          // Lowpass closes down while moving between concrete walls
+          const targetCutoff = state.stopped ? 620 : (state.moving ? 980 : (state.doorsOpen ? 2350 : 1280));
+          this.lowpass.frequency.setTargetAtTime(targetCutoff, t, 0.18);
+
+          // Wow & flutter depth scales with manual slider + motion + Floor 13 anomaly
+          const wowFactor = state.manualWow + (state.moving ? 0.25 : 0) + (state.currentFloor === 13 ? 0.45 : 0);
+          this.wowDepth.gain.setTargetAtTime(wowFactor * 26, t, 0.2);
+          this.wowLfo.frequency.setTargetAtTime(state.stopped ? 0.18 : (state.moving ? 0.62 : 0.36), t, 0.25);
+
+          // Tape hiss + mains hum
+          this.hissGain.gain.setTargetAtTime(state.manualHiss * 0.048, t, 0.15);
+          this.humGain.gain.setTargetAtTime(0.008 + state.manualHiss * 0.02, t, 0.15);
+
+          // Winch rumble proportional to speed
+          const speed = Math.abs(state.velocity);
+          this.winchGain.gain.setTargetAtTime(Math.min(0.13, speed * 0.085), t, 0.08);
+          this.winchOsc.frequency.setTargetAtTime(38 + speed * 32, t, 0.12);
+        }
+
+        playRelayClunk(heavy = false) {
+          if (!this.ready || !state.audioActive) return;
+          const t = this.ctx.currentTime;
+          // Heavy bakelite solenoid thump
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(heavy ? 115 : 155, t);
+          osc.frequency.exponentialRampToValueAtTime(32, t + 0.09);
+          g.gain.setValueAtTime(heavy ? 0.48 : 0.32, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
+          osc.connect(g);
+          g.connect(this.master);
+          osc.start(t);
+          osc.stop(t + 0.14);
+
+          // Metallic relay contact snap burst
+          const snap = this.ctx.createBufferSource();
+          snap.buffer = this._makeNoiseBuffer(0.045);
+          const bp = this.ctx.createBiquadFilter();
+          bp.type = "bandpass";
+          bp.frequency.value = heavy ? 1150 : 2100;
+          bp.Q.value = 3.2;
+          const sg = this.ctx.createGain();
+          sg.gain.setValueAtTime(heavy ? 0.32 : 0.22, t);
+          sg.gain.exponentialRampToValueAtTime(0.001, t + 0.04);
+          snap.connect(bp);
+          bp.connect(sg);
+          sg.connect(this.master);
+          snap.start(t);
+        }
+
+        playDoorSlide(opening) {
+          if (!this.ready || !state.audioActive) return;
+          const t = this.ctx.currentTime;
+          const src = this.ctx.createBufferSource();
+          src.buffer = this._makeNoiseBuffer(0.55);
+          const bp = this.ctx.createBiquadFilter();
+          bp.type = "bandpass";
+          bp.frequency.setValueAtTime(opening ? 360 : 520, t);
+          bp.frequency.linearRampToValueAtTime(opening ? 640 : 260, t + 0.48);
+          bp.Q.value = 2.0;
+          const g = this.ctx.createGain();
+          g.gain.setValueAtTime(0.001, t);
+          g.gain.linearRampToValueAtTime(0.14, t + 0.08);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.54);
+          src.connect(bp);
+          bp.connect(g);
+          g.connect(this.master);
+          src.start(t);
+        }
+
+        playArrivalBell(isThirteen = false) {
+          if (!this.ready || !state.audioActive) return;
+          const t = this.ctx.currentTime;
+          const freqs = isThirteen ? [415.3, 622.25, 830.6] : [587.33, 880.0, 1760.0];
+          freqs.forEach((fr, i) => {
+            const osc = this.ctx.createOscillator();
+            const g = this.ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(fr, t);
+            g.gain.setValueAtTime(0.001, t);
+            g.gain.exponentialRampToValueAtTime(i === 0 ? 0.24 : 0.09, t + 0.01);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + (isThirteen ? 2.4 : 1.45));
+            osc.connect(g);
+            g.connect(this.convolver);
+            g.connect(this.master);
+            osc.start(t);
+            osc.stop(t + 2.5);
+          });
+        }
+      }
+
+      const audio = new MuzakAudioEngine();
+
+      /* =====================================================================
+         KEYHOLE 3D DIORAMA ENGINE (THREE.JS + FALLBACK)
+         ===================================================================== */
+      class KeyholeWorldEngine {
+        constructor(canvas) {
+          this.canvas = canvas;
+          this.useThree = Boolean(window.THREE);
+          this.renderer = null;
+          this.scene = null;
+          this.camera = null;
+          this.worldGroup = null;
+          this.shaftGroup = null;
+          this.lightMain = null;
+          this.lightFill = null;
+          this.animItems = [];
+          this.ctx2d = null;
+          this.time = 0;
+
+          if (this.useThree) {
+            try {
+              this._initThree();
+              elHudRenderer.textContent = "3D: THREE.JS";
+            } catch (err) {
+              this.useThree = false;
+            }
+          }
+
+          if (!this.useThree) {
+            this.ctx2d = canvas.getContext("2d");
+            elHudRenderer.textContent = "3D: CANVAS2D";
+          }
+
+          this.buildFloorScene(FLOOR_BY_NUM.get(1));
+          this.resize();
+          window.addEventListener("resize", () => this.resize());
+        }
+
+        _initThree() {
+          this.renderer = new THREE.WebGLRenderer({ canvas: this.canvas, antialias: true, alpha: false });
+          this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          this.scene = new THREE.Scene();
+          this.scene.background = new THREE.Color(0x121412);
+          this.scene.fog = new THREE.FogExp2(0x121412, 0.075);
+
+          this.camera = new THREE.PerspectiveCamera(54, 4 / 3, 0.1, 80);
+          this.camera.position.set(0, 0.35, 6.4);
+
+          const ambient = new THREE.AmbientLight(0x454540, 0.85);
+          this.scene.add(ambient);
+
+          this.lightMain = new THREE.PointLight(0xffc46b, 42, 24, 1.5);
+          this.lightMain.position.set(0, 2.2, 3.2);
+          this.scene.add(this.lightMain);
+
+          this.lightFill = new THREE.PointLight(0x7c8a99, 14, 22, 1.5);
+          this.lightFill.position.set(-3.2, -1.6, 1.5);
+          this.scene.add(this.lightFill);
+
+          this.worldGroup = new THREE.Group();
+          this.scene.add(this.worldGroup);
+
+          // Concrete shaft passing bars visible while elevator is moving
+          this.shaftGroup = new THREE.Group();
+          this.shaftGroup.visible = false;
+          const beamGeo = new THREE.BoxGeometry(8, 0.35, 0.5);
+          const beamMat = new THREE.MeshStandardMaterial({ color: 0x3b3d37, roughness: 0.92, metalness: 0.15 });
+          for (let i = -5; i <= 5; i++) {
+            const b = new THREE.Mesh(beamGeo, beamMat);
+            b.position.set(0, i * 1.4, -1.5);
+            this.shaftGroup.add(b);
+          }
+          const sideGeo = new THREE.BoxGeometry(0.6, 20, 4);
+          const leftWall = new THREE.Mesh(sideGeo, beamMat);
+          leftWall.position.set(-3.8, 0, -1);
+          const rightWall = new THREE.Mesh(sideGeo, beamMat);
+          rightWall.position.set(3.8, 0, -1);
+          this.shaftGroup.add(leftWall, rightWall);
+          this.scene.add(this.shaftGroup);
+        }
+
+        resize() {
+          const rect = elKeyhole.getBoundingClientRect();
+          const w = Math.max(240, Math.floor(rect.width));
+          const h = Math.max(180, Math.floor(rect.height));
+          if (this.useThree && this.renderer) {
+            this.renderer.setSize(w, h, false);
+            this.camera.aspect = w / h;
+            this.camera.updateProjectionMatrix();
+          } else if (this.ctx2d) {
+            this.canvas.width = w;
+            this.canvas.height = h;
+          }
+        }
+
+        _clearWorld() {
+          if (!this.worldGroup) return;
+          while (this.worldGroup.children.length > 0) {
+            const child = this.worldGroup.children.pop();
+            if (child.geometry) child.geometry.dispose();
+            if (child.material) {
+              if (Array.isArray(child.material)) child.material.forEach(m => m.dispose());
+              else child.material.dispose();
+            }
+          }
+          this.animItems = [];
+        }
+
+        buildFloorScene(floor) {
+          this.activeFloor = floor;
+          if (!this.useThree) return;
+          this._clearWorld();
+
+          this.scene.background = new THREE.Color(floor.bg);
+          this.scene.fog = new THREE.FogExp2(floor.bg, floor.fog);
+          this.lightMain.color = new THREE.Color(floor.color);
+
+          const accentMat = new THREE.MeshStandardMaterial({
+            color: floor.color,
+            emissive: floor.color,
+            emissiveIntensity: floor.num === 13 ? 0.55 : 0.35,
+            roughness: 0.38,
+            metalness: 0.35
+          });
+          const concreteMat = new THREE.MeshStandardMaterial({ color: 0x3b3d39, roughness: 0.92, metalness: 0.1 });
+          const wireMat = new THREE.MeshBasicMaterial({ color: floor.color, wireframe: true, transparent: true, opacity: 0.48 });
+
+          const add = (mesh, fn) => {
+            this.worldGroup.add(mesh);
+            if (fn) this.animItems.push({ mesh, fn });
+          };
+
+          // Subtle concrete floor plane for depth grounding
+          const ground = new THREE.Mesh(new THREE.PlaneGeometry(24, 24), concreteMat);
+          ground.rotation.x = -Math.PI / 2;
+          ground.position.y = -2.2;
+          add(ground);
+
+          switch (floor.style) {
+            case "boiler": {
+              const ring = new THREE.Mesh(new THREE.TorusGeometry(1.45, 0.24, 14, 32), concreteMat);
+              add(ring, (m, t) => { m.rotation.z = t * 0.7; m.rotation.y = Math.sin(t * 0.5) * 0.25; });
+              const core = new THREE.Mesh(new THREE.OctahedronGeometry(0.65, 1), accentMat);
+              add(core, (m, t) => { m.rotation.y = -t * 1.1; const s = 0.9 + Math.sin(t * 3.4) * 0.15; m.scale.set(s, s, s); });
+              for (let i = 0; i < 6; i++) {
+                const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 6, 10), concreteMat);
+                pipe.position.set(-2.5 + i * 1.0, 0.2, -2.5 - (i % 2) * 0.8);
+                add(pipe);
+              }
+              break;
+            }
+            case "lobby": {
+              for (let x = -2.2; x <= 2.2; x += 2.2) {
+                const col = new THREE.Mesh(new THREE.BoxGeometry(0.62, 6, 0.62), concreteMat);
+                col.position.set(x, 0.4, -1.8);
+                add(col);
+              }
+              const tube = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.16, 0.16), accentMat);
+              tube.position.set(0, 1.9, -0.4);
+              add(tube, (m, t) => { m.material.emissiveIntensity = (Math.sin(t * 19) > 0.86) ? 0.08 : 0.75; });
+              const monolith = new THREE.Mesh(new THREE.BoxGeometry(1.0, 2.2, 1.0), wireMat);
+              monolith.position.set(0, -0.6, 0.2);
+              add(monolith, (m, t) => { m.rotation.y = t * 0.35; });
+              break;
+            }
+            case "mail": {
+              for (let i = 0; i < 10; i++) {
+                const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.68, 12), i % 2 === 0 ? accentMat : concreteMat);
+                const ang = (i / 10) * Math.PI * 2;
+                add(cap, (m, t) => {
+                  const a = ang + t * 0.55;
+                  m.position.set(Math.cos(a) * 2.1, Math.sin(t * 1.4 + i) * 0.8, Math.sin(a) * 1.8 - 0.8);
+                  m.rotation.z = Math.PI / 2 + a;
+                });
+              }
+              break;
+            }
+            case "switch": {
+              for (let r = -1; r <= 1; r++) {
+                for (let c = -2; c <= 2; c++) {
+                  const led = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.32, 0.32), accentMat.clone());
+                  led.position.set(c * 0.85, r * 0.85 + 0.2, -1.2);
+                  add(led, (m, t) => {
+                    const pulse = Math.sin(t * 4.5 + r * 3.1 + c * 2.4);
+                    m.material.emissiveIntensity = pulse > 0.3 ? 1.1 : 0.08;
+                  });
+                }
+              }
+              const ring = new THREE.Mesh(new THREE.TorusGeometry(2.1, 0.04, 8, 48), wireMat);
+              ring.position.z = -0.2;
+              add(ring, (m, t) => { m.rotation.x = t * 0.3; m.rotation.y = t * 0.4; });
+              break;
+            }
+            case "typist": {
+              for (let r = 0; r < 4; r++) {
+                for (let c = -2; c <= 2; c++) {
+                  const key = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.36, 0.58), (r + c) % 2 === 0 ? concreteMat : accentMat);
+                  key.position.set(c * 0.82, -1.2, 1.0 - r * 1.1);
+                  add(key, (m, t) => { m.position.y = -0.9 + Math.sin(t * 2.4 + c * 0.9 + r * 0.7) * 0.45; });
+                }
+              }
+              break;
+            }
+            case "atrium": {
+              for (let i = 0; i < 16; i++) {
+                const leaf = new THREE.Mesh(new THREE.ConeGeometry(0.28, 1.1, 4), i % 3 === 0 ? accentMat : wireMat);
+                const y = -1.6 + i * 0.24;
+                const ang = i * 0.65;
+                add(leaf, (m, t) => {
+                  m.position.set(Math.cos(ang + t * 0.4) * (0.35 + (16 - i) * 0.06), y, Math.sin(ang + t * 0.4) * 1.2 - 0.5);
+                  m.rotation.z = Math.cos(ang + t * 0.4) * 0.7;
+                  m.rotation.y = t * 0.3 + i;
+                });
+              }
+              break;
+            }
+            case "pool": {
+              const basin = new THREE.Mesh(new THREE.BoxGeometry(5.6, 2.2, 5.6), wireMat);
+              basin.position.y = -0.9;
+              add(basin);
+              const prism = new THREE.Mesh(new THREE.OctahedronGeometry(1.15, 0), accentMat);
+              add(prism, (m, t) => { m.rotation.x = t * 0.45; m.rotation.y = t * 0.68; m.position.y = 0.25 + Math.sin(t * 1.2) * 0.28; });
+              break;
+            }
+            case "radio": {
+              const knot = new THREE.Mesh(new THREE.TorusKnotGeometry(1.05, 0.22, 64, 10), wireMat);
+              add(knot, (m, t) => { m.rotation.x = t * 0.35; m.rotation.y = t * 0.55; });
+              for (let i = 0; i < 3; i++) {
+                const dish = new THREE.Mesh(new THREE.TorusGeometry(1.4 + i * 0.5, 0.05, 8, 36), accentMat);
+                add(dish, (m, t) => { m.rotation.x = Math.PI / 2 + Math.sin(t * 0.6 + i) * 0.5; m.rotation.y = t * 0.3 * (i % 2 ? 1 : -1); });
+              }
+              break;
+            }
+            case "steam": {
+              const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.32, 16, 16), accentMat);
+              add(bulb, (m, t) => { m.position.set(Math.sin(t * 1.4) * 1.3, 1.35 + Math.cos(t * 2.8) * 0.1, 0); });
+              for (let i = 0; i < 7; i++) {
+                const cloud = new THREE.Mesh(new THREE.TorusGeometry(0.75 + i * 0.22, 0.08, 8, 28), wireMat);
+                add(cloud, (m, t) => {
+                  m.position.y = -1.8 + ((t * 0.35 + i * 0.6) % 4.0);
+                  m.rotation.x = Math.PI / 2;
+                  m.rotation.z = t * 0.2 + i;
+                });
+              }
+              break;
+            }
+            case "vault": {
+              for (let i = 0; i < 12; i++) {
+                const box = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.65, 0.65), i % 4 === 0 ? accentMat : concreteMat);
+                const a = (i / 12) * Math.PI * 2;
+                add(box, (m, t) => {
+                  const ang = a + t * 0.28;
+                  m.position.set(Math.cos(ang) * 2.0, Math.sin(ang * 2) * 0.9, Math.sin(ang) * 1.6 - 0.8);
+                  m.rotation.y = ang;
+                });
+              }
+              break;
+            }
+            case "cafe": {
+              for (let i = 0; i < 6; i++) {
+                const plate = new THREE.Mesh(new THREE.TorusGeometry(0.45 + (i % 3) * 0.16, 0.09, 10, 24), i % 2 === 0 ? accentMat : concreteMat);
+                add(plate, (m, t) => {
+                  m.position.set(-1.9 + i * 0.78, Math.sin(t * 1.5 + i) * 0.55, -0.6 + (i % 2) * 0.8);
+                  m.rotation.x = Math.PI / 2 + Math.sin(t * 0.9 + i) * 0.4;
+                });
+              }
+              break;
+            }
+            case "meteo": {
+              const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.12, 4.2, 8), concreteMat);
+              add(mast);
+              for (let i = 0; i < 4; i++) {
+                const cup = new THREE.Mesh(new THREE.ConeGeometry(0.28, 0.55, 8), accentMat);
+                const a = (i / 4) * Math.PI * 2;
+                add(cup, (m, t) => {
+                  const ang = a + t * 2.4;
+                  m.position.set(Math.cos(ang) * 1.5, 0.65, Math.sin(ang) * 1.5);
+                  m.rotation.z = Math.PI / 2;
+                  m.rotation.y = -ang;
+                });
+              }
+              break;
+            }
+            case "winch": {
+              for (let i = 0; i < 3; i++) {
+                const gear = new THREE.Mesh(new THREE.TorusGeometry(1.15 - i * 0.25, 0.18, 6, 12), i === 1 ? accentMat : concreteMat);
+                gear.position.set((i - 1) * 1.25, (i % 2 === 0 ? 0.3 : -0.35), -0.6 - i * 0.35);
+                add(gear, (m, t) => { m.rotation.z = t * (i % 2 === 0 ? 0.95 : -1.25); });
+              }
+              break;
+            }
+            case "thirteen": {
+              // Non-Euclidean Floor 13 anomaly
+              const eclipse = new THREE.Mesh(new THREE.TorusGeometry(1.65, 0.14, 16, 48), accentMat);
+              add(eclipse, (m, t) => {
+                m.rotation.x = t * 0.42;
+                m.rotation.y = t * 0.61;
+                const s = 1 + Math.sin(t * 2.1) * 0.12;
+                m.scale.set(s, s, s);
+              });
+              const inner = new THREE.Mesh(new THREE.IcosahedronGeometry(0.82, 0), wireMat);
+              add(inner, (m, t) => {
+                m.rotation.x = -t * 0.8;
+                m.rotation.z = t * 0.5;
+              });
+              for (let i = 0; i < 8; i++) {
+                const shard = new THREE.Mesh(new THREE.BoxGeometry(0.28, 1.9, 0.28), i % 2 === 0 ? concreteMat : accentMat);
+                const a = (i / 8) * Math.PI * 2;
+                add(shard, (m, t) => {
+                  const ang = a - t * 0.35;
+                  m.position.set(Math.cos(ang) * 2.4, Math.sin(t * 1.3 + i) * 0.95, Math.sin(ang) * 1.8 - 1.0);
+                  m.rotation.z = Math.sin(t * 0.8 + i) * 0.45;
+                });
+              }
+              break;
+            }
+            case "roof":
+            default: {
+              const tower = new THREE.Mesh(new THREE.ConeGeometry(0.65, 3.8, 4), wireMat);
+              tower.position.y = -0.3;
+              add(tower, (m, t) => { m.rotation.y = t * 0.25; });
+              const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.32, 16, 16), accentMat);
+              beacon.position.y = 1.65;
+              add(beacon, (m, t) => { m.material.emissiveIntensity = (Math.sin(t * 4.2) > 0.2) ? 1.8 : 0.1; });
+              break;
+            }
+          }
+        }
+
+        render(dt) {
+          this.time += dt;
+          if (this.useThree && this.renderer) {
+            // Subtle parallax peephole look-around
+            const shake = state.moving ? (Math.random() - 0.5) * 0.08 : 0;
+            this.camera.position.x += (state.pointerX * 1.35 + shake - this.camera.position.x) * 0.08;
+            this.camera.position.y += (0.35 - state.pointerY * 0.85 + shake - this.camera.position.y) * 0.08;
+            this.camera.lookAt(0, 0.15, -0.5);
+
+            // Switch between shaft walls rushing past and keyhole floor world
+            this.shaftGroup.visible = state.moving || state.stopped;
+            this.worldGroup.visible = !(state.moving && Math.abs(state.velocity) > 0.35);
+
+            if (this.shaftGroup.visible) {
+              const dir = state.velocity >= 0 ? -1 : 1;
+              this.shaftGroup.children.forEach((child, idx) => {
+                if (idx < 11) {
+                  child.position.y += dir * Math.abs(state.velocity) * dt * 8.5;
+                  if (child.position.y < -7) child.position.y += 14;
+                  if (child.position.y > 7) child.position.y -= 14;
+                }
+              });
+            }
+
+            for (let i = 0; i < this.animItems.length; i++) {
+              this.animItems[i].fn(this.animItems[i].mesh, this.time);
+            }
+
+            this.renderer.render(this.scene, this.camera);
+          } else if (this.ctx2d) {
+            this._renderFallback2D();
+          }
+        }
+
+        _renderFallback2D() {
+          const ctx = this.ctx2d;
+          const w = this.canvas.width;
+          const h = this.canvas.height;
+          const f = this.activeFloor || FLOORS[1];
+          const hex = "#" + f.color.toString(16).padStart(6, "0");
+
+          ctx.fillStyle = "#" + f.bg.toString(16).padStart(6, "0");
+          ctx.fillRect(0, 0, w, h);
+
+          const cx = w * 0.5 + state.pointerX * 26;
+          const cy = h * 0.44 + state.pointerY * 18;
+          ctx.strokeStyle = hex;
+          ctx.lineWidth = 2;
+
+          if (state.moving) {
+            for (let i = 0; i < 8; i++) {
+              const y = ((this.time * 240 + i * (h / 8)) % h);
+              ctx.fillStyle = "rgba(70,72,66,0.6)";
+              ctx.fillRect(0, y, w, 12);
+            }
+          } else {
+            for (let i = 1; i <= 5; i++) {
+              ctx.globalAlpha = 0.25 + (i * 0.14);
+              ctx.beginPath();
+              ctx.arc(cx, cy, i * 28 + Math.sin(this.time * 1.8 + i) * 8, this.time * (i % 2 ? 0.8 : -0.6), this.time * 1.2 + Math.PI * 1.4);
+              ctx.stroke();
+            }
+            ctx.globalAlpha = 1;
+          }
+        }
+      }
+
+      const world = new KeyholeWorldEngine(elWorldCanvas);
+
+      /* =====================================================================
+         TAPE REEL & WAVEFORM OSCILLOSCOPE CANVAS
+         ===================================================================== */
+      const tapeCtx = elTapeCanvas.getContext("2d");
+
+      function renderTapeDeck(dt) {
+        const rect = elTapeCanvas.getBoundingClientRect();
+        const w = Math.max(200, Math.floor(rect.width));
+        const h = Math.max(60, Math.floor(rect.height));
+        if (elTapeCanvas.width !== w || elTapeCanvas.height !== h) {
+          elTapeCanvas.width = w;
+          elTapeCanvas.height = h;
+        }
+
+        tapeCtx.fillStyle = "#0a0b09";
+        tapeCtx.fillRect(0, 0, w, h);
+
+        // Advance spinning magnetic reels when audio is active
+        const reelSpeed = state.audioActive
+          ? (state.stopped ? 0.25 : (state.moving ? 0.9 : 1.8)) * (state.currentFloor === 13 ? -0.75 : 1)
+          : 0.08;
+        state.reelAngle += dt * reelSpeed;
+
+        const drawReel = (rx, ry, r) => {
+          tapeCtx.save();
+          tapeCtx.translate(rx, ry);
+          tapeCtx.rotate(state.reelAngle);
+          tapeCtx.strokeStyle = "#5f5236";
+          tapeCtx.lineWidth = 2;
+          tapeCtx.beginPath();
+          tapeCtx.arc(0, 0, r, 0, Math.PI * 2);
+          tapeCtx.stroke();
+          tapeCtx.beginPath();
+          tapeCtx.arc(0, 0, r * 0.34, 0, Math.PI * 2);
+          tapeCtx.stroke();
+          for (let i = 0; i < 3; i++) {
+            const a = (i * Math.PI * 2) / 3;
+            tapeCtx.beginPath();
+            tapeCtx.moveTo(Math.cos(a) * r * 0.34, Math.sin(a) * r * 0.34);
+            tapeCtx.lineTo(Math.cos(a) * (r - 2), Math.sin(a) * (r - 2));
+            tapeCtx.stroke();
+          }
+          tapeCtx.restore();
+        };
+
+        drawReel(34, h * 0.5, 22);
+        drawReel(w - 34, h * 0.5, 22);
+
+        // Live oscilloscope waveform between reels
+        const x0 = 66;
+        const x1 = w - 66;
+        tapeCtx.strokeStyle = state.currentFloor === 13 ? "#e04b3c" : (state.moving ? "#ff9f3d" : "#9ee08c");
+        tapeCtx.lineWidth = 1.6;
+        tapeCtx.beginPath();
+
+        if (audio.ready && audio.analyser && state.audioActive) {
+          audio.analyser.getByteTimeDomainData(audio.waveData);
+          const len = audio.waveData.length;
+          for (let i = 0; i < len; i++) {
+            const x = x0 + (i / (len - 1)) * (x1 - x0);
+            const v = (audio.waveData[i] - 128) / 128;
+            const y = h * 0.5 + v * (h * 0.42);
+            if (i === 0) tapeCtx.moveTo(x, y);
+            else tapeCtx.lineTo(x, y);
+          }
+        } else {
+          // Flatline with tiny mains hum ripple
+          const steps = 40;
+          for (let i = 0; i <= steps; i++) {
+            const x = x0 + (i / steps) * (x1 - x0);
+            const y = h * 0.5 + Math.sin(world.time * 4 + i * 0.6) * 1.4;
+            if (i === 0) tapeCtx.moveTo(x, y);
+            else tapeCtx.lineTo(x, y);
+          }
+        }
+        tapeCtx.stroke();
+      }
+
+      /* =====================================================================
+         UI SYNC & COMMANDS
+         ===================================================================== */
+      function syncUI() {
+        const displayFloor = Math.round(state.position);
+        const f = FLOOR_BY_NUM.get(displayFloor === 0 ? 1 : displayFloor) || FLOOR_BY_NUM.get(state.currentFloor);
+        const targetF = FLOOR_BY_NUM.get(state.targetFloor) || f;
+
+        elNixie.textContent = f.code;
+        elNixie.classList.toggle("is-13", f.num === 13);
+        elFloorCode.textContent = `SECTOR ${f.code} · ${f.ru}`;
+        elFloorName.textContent = f.name;
+        elQueueRead.textContent = `DEST: ${targetF.code}`;
+        elHudShaft.textContent = `SHAFT: ${(state.position * 3.4 + 0.6).toFixed(1)}m`;
+
+        elArrowUp.classList.toggle("active", state.moving && state.velocity > 0.01);
+        elArrowDown.classList.toggle("active", state.moving && state.velocity < -0.01);
+
+        elKeyhole.classList.toggle("doors-closed", !state.doorsOpen);
+        elKeyhole.classList.toggle("zoomed", state.zoomed);
+        elHudMode.textContent = state.zoomed ? "VIEW: EYE-CLOSE" : "VIEW: KEYHOLE";
+
+        const ips = state.currentFloor === 13 ? "3.75 IPS (DECAY)" : (state.moving ? "5.2 IPS (DRIFT)" : "7.5 IPS");
+        elHudTape.textContent = `TAPE: ${ips}`;
+
+        elStateDot.className = "status-dot" + (state.stopped ? " alarm" : (state.moving ? " moving" : ""));
+        if (state.stopped) {
+          elStateText.textContent = "E-STOP · BRAKE LOCKED";
+        } else if (state.moving) {
+          elStateText.textContent = `MOVING → ${targetF.code}`;
+        } else {
+          elStateText.textContent = state.doorsOpen ? "IDLE · DOORS OPEN" : "IDLE · DOORS SEALED";
+        }
+
+        floorButtons.forEach((btn, num) => {
+          btn.classList.toggle("is-current", !state.moving && num === state.currentFloor);
+          btn.classList.toggle("is-queued", (state.moving || state.stopped) && num === state.targetFloor && num !== state.currentFloor);
+        });
+      }
+
+      function requestFloor(num) {
+        if (!FLOOR_BY_NUM.has(num)) return;
+        if (!audio.ready) audio.togglePlayback(true);
+        audio.playRelayClunk(true);
+
+        if (state.stopped) {
+          state.stopped = false;
+          btnStop.classList.remove("engaged");
+          btnStop.setAttribute("aria-pressed", "false");
+        }
+
+        if (num === state.currentFloor && !state.moving) {
+          state.doorsOpen = true;
+          audio.playDoorSlide(true);
+          const f = FLOOR_BY_NUM.get(num);
+          setLog(`Already at Floor ${f.code} (${f.name}). ${f.note}`);
+          syncUI();
+          return;
+        }
+
+        state.targetFloor = num;
+        state.doorsOpen = false;
+        state.moving = true;
+        audio.playDoorSlide(false);
+
+        const tf = FLOOR_BY_NUM.get(num);
+        setLog(`Relay locked for Floor ${tf.code} (${tf.name}). Shutters sealed — Muzak decaying into shaft reverb...`);
+        syncUI();
+      }
+
+      /* Utility Controls */
+      btnOpen.addEventListener("click", () => {
+        if (!audio.ready) audio.togglePlayback(true);
+        audio.playRelayClunk(false);
+        if (state.moving) {
+          setLog("Safety interlock active: doors cannot open while winch is running.");
+          return;
+        }
+        state.doorsOpen = true;
+        audio.playDoorSlide(true);
+        setLog("Blast shutters retracted. Peephole clear.");
+        syncUI();
+      });
+
+      btnClose.addEventListener("click", () => {
+        if (!audio.ready) audio.togglePlayback(true);
+        audio.playRelayClunk(false);
+        state.doorsOpen = false;
+        audio.playDoorSlide(false);
+        setLog("Blast shutters sealed. Hallway ambience muffled.");
+        syncUI();
+      });
+
+      btnBell.addEventListener("click", () => {
+        if (!audio.ready) audio.togglePlayback(true);
+        audio.playRelayClunk(false);
+        audio.playArrivalBell(state.currentFloor === 13);
+        const phrases = [
+          "Dispatch static: 'Building superintendent is currently unavailable on Floor 13.'",
+          "Mechanical chime echoes down 40 meters of concrete shaft.",
+          "Intercom click: 'Hold the cable tension steady. No deliveries after midnight.'",
+          "A faint reply knocks three times from somewhere below Sub-Level B1."
+        ];
+        setLog(phrases[state.lastBell % phrases.length]);
+        state.lastBell++;
+      });
+
+      btnStop.addEventListener("click", () => {
+        if (!audio.ready) audio.togglePlayback(true);
+        state.stopped = !state.stopped;
+        btnStop.classList.toggle("engaged", state.stopped);
+        btnStop.setAttribute("aria-pressed", String(state.stopped));
+        audio.playRelayClunk(true);
+
+        if (state.stopped) {
+          state.velocity = 0;
+          state.moving = false;
+          setLog("EMERGENCY BRAKE ENGAGED. Lift suspended between floors. Tape reverb saturated.");
+        } else {
+          if (Math.abs(state.targetFloor - state.position) > 0.05) {
+            state.moving = true;
+            setLog("Brake released. Resuming travel toward queued floor.");
+          } else {
+            setLog("Brake released. Lift standing by.");
+          }
+        }
+        syncUI();
+      });
+
+      btnZoom.addEventListener("click", () => {
+        state.zoomed = !state.zoomed;
+        btnZoom.classList.toggle("active", state.zoomed);
+        btnZoom.setAttribute("aria-pressed", String(state.zoomed));
+        btnZoom.textContent = state.zoomed ? "Step Back" : "Peep Closer";
+        syncUI();
+      });
+
+      btnNextFloor.addEventListener("click", () => {
+        const pool = FLOORS.filter(f => f.num !== state.currentFloor);
+        const pick = pool[Math.floor(Math.random() * pool.length)];
+        requestFloor(pick.num);
+      });
+
+      btnFloor13.addEventListener("click", () => requestFloor(13));
+      btnAudio.addEventListener("click", () => audio.togglePlayback());
+
+      /* Tape Degrader Sliders */
+      ctrlReverb.addEventListener("input", () => {
+        state.manualReverbBias = Number(ctrlReverb.value) / 100;
+        valReverb.textContent = `${ctrlReverb.value}%`;
+      });
+      ctrlWow.addEventListener("input", () => {
+        state.manualWow = Number(ctrlWow.value) / 100;
+        valWow.textContent = `${ctrlWow.value}%`;
+      });
+      ctrlHiss.addEventListener("input", () => {
+        state.manualHiss = Number(ctrlHiss.value) / 100;
+        valHiss.textContent = `${ctrlHiss.value}%`;
+      });
+
+      /* Keyhole pointer parallax */
+      const updatePointer = (clientX, clientY) => {
+        const r = elKeyhole.getBoundingClientRect();
+        state.pointerX = Math.max(-1, Math.min(1, ((clientX - r.left) / r.width) * 2 - 1));
+        state.pointerY = Math.max(-1, Math.min(1, ((clientY - r.top) / r.height) * 2 - 1));
+      };
+      elKeyhole.addEventListener("pointermove", e => updatePointer(e.clientX, e.clientY));
+      elKeyhole.addEventListener("pointerleave", () => { state.pointerX = 0; state.pointerY = 0; });
+
+      /* Keyboard shortcuts (Arrow Up / Down, Space for Stop) */
+      window.addEventListener("keydown", e => {
+        if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+        if (e.key === "ArrowUp") {
+          e.preventDefault();
+          const idx = FLOORS.findIndex(f => f.num === state.currentFloor);
+          if (idx < FLOORS.length - 1) requestFloor(FLOORS[idx + 1].num);
+        } else if (e.key === "ArrowDown") {
+          e.preventDefault();
+          const idx = FLOORS.findIndex(f => f.num === state.currentFloor);
+          if (idx > 0) requestFloor(FLOORS[idx - 1].num);
+        } else if (e.key === " ") {
+          e.preventDefault();
+          btnStop.click();
+        }
+      });
+
+      /* =====================================================================
+         MAIN SIMULATION LOOP
+         ===================================================================== */
+      let lastTime = performance.now();
+
+      function tick(now) {
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+
+        // Elevator physics
+        if (state.moving && !state.stopped) {
+          const diff = state.targetFloor - state.position;
+          const dist = Math.abs(diff);
+          if (dist < 0.04) {
+            state.position = state.targetFloor;
+            state.velocity = 0;
+            state.moving = false;
+            state.currentFloor = state.targetFloor;
+            state.doorsOpen = true;
+
+            const arrived = FLOOR_BY_NUM.get(state.currentFloor);
+            world.buildFloorScene(arrived);
+            audio.playRelayClunk(true);
+            audio.playArrivalBell(state.currentFloor === 13);
+            audio.playDoorSlide(true);
+            setLog(`Arrived at Floor ${arrived.code} (${arrived.name}). ${arrived.note}`);
+            syncUI();
+          } else {
+            const dir = Math.sign(diff);
+            const maxSpeed = 2.65;
+            const desiredSpeed = Math.min(maxSpeed, Math.max(0.45, dist * 1.9));
+            state.velocity += (dir * desiredSpeed - state.velocity) * Math.min(1, dt * 4.5);
+            state.position += state.velocity * dt;
+
+            // Update nixie live while passing floors
+            const passing = Math.round(state.position);
+            if (passing !== 0 && FLOOR_BY_NUM.has(passing)) {
+              elNixie.textContent = FLOOR_BY_NUM.get(passing).code;
+              elNixie.classList.toggle("is-13", passing === 13);
+            }
+            elHudShaft.textContent = `SHAFT: ${(state.position * 3.4 + 0.6).toFixed(1)}m`;
+          }
+        }
+
+        // Dynamic wet reverb swells when moving, stopped, or on Floor 13
+        const targetAutoRev = state.stopped
+          ? 0.92
+          : (state.moving ? 0.84 : (state.currentFloor === 13 ? 0.72 : (state.doorsOpen ? 0.18 : 0.42)));
+        state.shaftReverbAuto += (targetAutoRev - state.shaftReverbAuto) * Math.min(1, dt * 2.5);
+        const combinedRev = Math.min(0.95, state.shaftReverbAuto * 0.7 + state.manualReverbBias * 0.35);
+
+        elReverbChip.textContent = `${Math.round(combinedRev * 100)}%`;
+        audio.updateContinuous(combinedRev);
+
+        world.render(dt);
+        renderTapeDeck(dt);
+        requestAnimationFrame(tick);
+      }
+
+      syncUI();
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>
